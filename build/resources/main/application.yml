@@ -1,0 +1,22 @@
+server:
+  port: 8083
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/automotors_orders}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+clients:
+  customers-base-url: ${CUSTOMERS_BASE_URL:http://localhost:8081}
+  vehicles-base-url: ${VEHICLES_BASE_URL:http://localhost:8082}
+mercadopago:
+  base-url: https://api.mercadopago.com
+  access-token: ${MP_ACCESS_TOKEN:TEST-7798263822723552-091421-4532a81a235a434cd9ca82b709e053ba-791490690}
+  webhook-secret: ${MP_WEBHOOK_SECRET:22b1e4987df97a4399c6cd7dab822e444e9af0389890d5f3cb9acc6a63efb4b7}
+  public-base-url: ${PUBLIC_BASE_URL:http://localhost:8083}
+  notification-url: ${mercadopago.public-base-url}/payments/webhook
